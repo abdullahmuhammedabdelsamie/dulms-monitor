@@ -974,6 +974,10 @@
    }
   }
  },
- "reminders": {},
+ "reminders": {
+  "assignments:19480": [
+   24
+  ]
+ },
  "_tg_offset": 983187807
 }
