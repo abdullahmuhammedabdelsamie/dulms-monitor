@@ -313,6 +313,72 @@ q_new, q_change = schedule_events("كويز")
 
 # "tracked" = the only fields saved in state.json (never countdowns/download counts),
 # so the file doesn't change on every run.
+def grade_word(g):
+    if g in ("F", "FAIL"):
+        return "Failed"
+    if g == "W":
+        return "Withdrawed"
+    if g == "I":
+        return "Postponed"
+    return "Passed"
+
+
+def parse_final_results(data):
+    items = {}
+    if not data:
+        return items
+    head = data[0]
+    if head.get("Code") == "-1":  # the site blocks the result and puts the reason in Name
+        items["blocked"] = {
+            "kind": "blocked",
+            "course": "النتيجة",
+            "name": "blocked",
+            "reason": head.get("Name"),
+        }
+        return items
+    for i, d in enumerate(data):
+        items[str(d.get("Code") or i)] = {
+            "kind": "course",
+            "course": f"{d.get('Code')} - {d.get('Name')}",
+            "name": d.get("Name"),
+            "grade": d.get("Grade"),
+            "status": grade_word(d.get("Grade")),
+        }
+    items["__totals"] = {
+        "kind": "total",
+        "course": "المعدل",
+        "name": "totals",
+        "sgpa": head.get("SGPA"),
+        "cgpa": head.get("CGPA"),
+    }
+    return items
+
+
+def fr_on_new(it):
+    if it["kind"] == "total":
+        return f"🎓 النتيجة النهائية نزلت\nSGPA: {it['sgpa']} / 4\nCGPA: {it['cgpa']} / 4"
+    if it["kind"] == "blocked":
+        return f"⛔ النتيجة متوقفة\n{it['reason']}"
+    return f"🎓 نتيجة مادة جديدة\n{it['course']}\nالدرجة: {it['grade']} ({it['status']})"
+
+
+def fr_on_change(it, old, new):
+    if it["kind"] == "total":
+        if old.get("sgpa") != new.get("sgpa") or old.get("cgpa") != new.get("cgpa"):
+            return (
+                f"🎓 المعدل اتغير\nSGPA: {new['sgpa']} (كانت {old.get('sgpa')})\n"
+                f"CGPA: {new['cgpa']} (كانت {old.get('cgpa')})"
+            )
+        return None
+    if it["kind"] == "blocked":
+        if old.get("reason") != new.get("reason"):
+            return f"⛔ سبب إيقاف النتيجة اتغير\n{new['reason']}"
+        return None
+    if old.get("grade") != new.get("grade"):
+        return f"🎓 الدرجة اتغيرت\n{it['course']}\n{old.get('grade')} ← {new.get('grade')}"
+    return None
+
+
 API_MONITORS = [
     {
         "key": "assignments", "plural": "الاسيمنتات",
@@ -350,6 +416,13 @@ API_MONITORS = [
         "tracked": ("grade", "max"),
         "on_new": grade_on_new, "on_change": grade_on_change,
         "summary": lambda items: f" منهم {sum(1 for i in items.values() if i.get('grade') is not None)} فيهم درجة",
+    },
+    {
+        "key": "final_results", "plural": "النتيجة النهائية",
+        "url": "/FinalResult/StudentResult", "page": "/FinalResult/Results",
+        "method": "POST", "parse": parse_final_results,
+        "tracked": ("name", "grade", "status", "sgpa", "cgpa", "reason"),
+        "on_new": fr_on_new, "on_change": fr_on_change,
     },
 ]
 
