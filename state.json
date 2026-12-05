@@ -142,6 +142,12 @@
     "start": "Nov 30, 2026 at 12:00 AM",
     "end": "Dec 3, 2026 at 12:00 AM",
     "started": 1
+   },
+   "19623": {
+    "name": "project curve fitting",
+    "start": "Dec 5, 2026 at 12:00 AM",
+    "end": "Dec 9, 2026 at 12:00 AM",
+    "started": 1
    }
   },
   "quizzes": {
@@ -944,6 +950,10 @@
    "1:36146": {
     "grade": "",
     "max": "5"
+   },
+   "2:19623": {
+    "grade": "",
+    "max": "2"
    }
   },
   "meetings": {
