@@ -1058,6 +1058,10 @@
   },
   "final_results": {}
  },
- "reminders": {},
+ "reminders": {
+  "assignments:19623": [
+   24
+  ]
+ },
  "_tg_offset": 983187808
 }
