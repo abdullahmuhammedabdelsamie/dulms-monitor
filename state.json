@@ -197,7 +197,7 @@
     "name": "Quiz_7",
     "start": "Dec 9, 2026 at 10:01 PM",
     "end": "Dec 9, 2026 at 10:11 PM",
-    "started": 0
+    "started": 1
    },
    "36315": {
     "name": "Quiz_1",
@@ -1086,6 +1086,11 @@
   },
   "final_results": {}
  },
- "reminders": {},
+ "reminders": {
+  "quizzes:36146": [
+   3,
+   24
+  ]
+ },
  "_tg_offset": 983187809
 }
