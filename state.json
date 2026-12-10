@@ -148,6 +148,12 @@
     "start": "Dec 5, 2026 at 12:00 AM",
     "end": "Dec 9, 2026 at 12:00 AM",
     "started": 1
+   },
+   "19743": {
+    "name": "Mid Term Group A",
+    "start": "Dec 10, 2026 at 12:00 AM",
+    "end": "Dec 17, 2026 at 12:00 AM",
+    "started": 1
    }
   },
   "quizzes": {
@@ -1033,6 +1039,10 @@
    "3:113307": {
     "grade": "6",
     "max": "10"
+   },
+   "2:19743": {
+    "grade": "",
+    "max": "20"
    }
   },
   "meetings": {
