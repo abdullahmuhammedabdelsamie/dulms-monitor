@@ -154,6 +154,12 @@
     "start": "Dec 10, 2026 at 12:00 AM",
     "end": "Dec 17, 2026 at 12:00 AM",
     "started": 1
+   },
+   "19788": {
+    "name": "Assignment for 171 Students",
+    "start": "Dec 12, 2026 at 12:00 AM",
+    "end": "Dec 18, 2026 at 12:00 AM",
+    "started": 1
    }
   },
   "quizzes": {
@@ -1082,6 +1088,10 @@
    "3:113794": {
     "grade": "5",
     "max": "5"
+   },
+   "2:19788": {
+    "grade": "",
+    "max": "20"
    }
   },
   "meetings": {
