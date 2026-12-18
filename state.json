@@ -160,6 +160,12 @@
     "start": "Dec 12, 2026 at 12:00 AM",
     "end": "Dec 18, 2026 at 12:00 AM",
     "started": 1
+   },
+   "19873": {
+    "name": "4Ps of Marketing Mix",
+    "start": "Dec 18, 2026 at 03:00 PM",
+    "end": "Dec 25, 2026 at 10:00 PM",
+    "started": 0
    }
   },
   "quizzes": {
@@ -1126,6 +1132,10 @@
    },
    "3:113554": {
     "grade": "10",
+    "max": "10"
+   },
+   "2:19873": {
+    "grade": "",
     "max": "10"
    }
   },
